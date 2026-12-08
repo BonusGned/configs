@@ -1,1 +1,1 @@
-# configs
+[SurfingKeys](./surfingkeys.js)
