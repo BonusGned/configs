@@ -1,14 +1,12 @@
 // 0 quality of life
 settings.scrollFallback = true;
+settings.richHintsForKeystroke = 0; // Отключает всплывающее меню в углу при вводе клавиш (убирает белый экран)
 
 // --- 1. Копирование (как в Vimium C) ---
 api.mapkey('ym', '#8Pick and download video or gif/image', function() {
-    // Передаем селектор строкой — так Surfingkeys сам правильно расставляет хинты
     api.Hints.create('video, img, a[href$=".gif"], a[href$=".mp4"], a[href$=".webm"]', async function(el) {
-        // Если кликнули по ссылке <a>, берем её href, иначе ищем src у video/img
         let mediaUrl = el.tagName === 'A' ? el.href : (el.currentSrc || el.src);
 
-        // Если внутри элемента есть вложенный img или video (бывает при перекрытии слоями)
         if (!mediaUrl) {
             const innerMedia = el.querySelector('video, img');
             if (innerMedia) mediaUrl = innerMedia.currentSrc || innerMedia.src;
@@ -64,7 +62,6 @@ api.mapkey('ym', '#8Pick and download video or gif/image', function() {
 
 api.mapkey('yi', 'Копировать картинку в максимальном качестве', function() {
     api.Hints.create("img", function(element) {
-        // 1. Ищем самую большую версию в srcset, если он есть
         let bestUrl = element.currentSrc || element.src;
         if (element.srcset) {
             const sources = element.srcset.split(',').map(s => {
@@ -77,13 +74,11 @@ api.mapkey('yi', 'Копировать картинку в максимальн�
             if (sources[0] && sources[0].url) bestUrl = sources[0].url;
         }
 
-        // 2. Проверяем, не обернута ли картинка в ссылку на оригинал файла
         const parentLink = element.closest('a');
         if (parentLink && /\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(parentLink.href)) {
             bestUrl = parentLink.href;
         }
 
-        // 3. Копируем в буфер через canvas
         const img = new Image();
         img.crossOrigin = "anonymous";
         img.onload = function() {
@@ -116,12 +111,12 @@ api.map('H', 'S');   // Назад по истории
 api.map('L', 'D');   // Вперед по истории
 
 // --- 4. Ссылки и поиск ---
-api.map('F', 'gf');       // Открыть ссылку в новой фоновой вкладке (как Shift+f в Vimium C)
-api.map('<Alt-f>', 'cf'); // Открыть несколько ссылок подряд в фоновых вкладках (как Alt+f в Vimium C)
+api.map('F', 'gf');       // Открыть ссылку в новой фоновой вкладке
+api.map('<Alt-f>', 'cf'); // Открыть несколько ссылок подряд в фоновых вкладках
 api.map('o', 'go');       // Открыть URL в текущей вкладке
 api.map('O', 't');        // Открыть URL в новой вкладке
-api.map('ge', ';U'); // Редактировать текущий URL в текущей вкладке
-api.map('gE', ';u'); // Редактировать текущий URL в новой вкладке
+api.map('ge', ';U');      // Редактировать текущий URL в текущей вкладке
+api.map('gE', ';u');      // Редактировать текущий URL в новой вкладке
 
 // --- 5. Встроенный Vim-редактор ---
 api.aceVimMap('jk', '<Esc>', 'insert');
@@ -133,6 +128,10 @@ api.aceVimMap('yy', '"+yy', 'normal');
 
 // --- 6. Темная тема для поиска, интерфейса и Vim-редактора ---
 settings.theme = `
+html, body {
+    background: transparent !important;
+    background-color: transparent !important;
+}
 .sk_theme {
     font-family: Input Sans Condensed, Charcoal, sans-serif;
     font-size: 10pt;
