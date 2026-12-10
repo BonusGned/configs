@@ -2,7 +2,7 @@
 settings.scrollFallback = true;
 api.Hints.setCharacters('sadjklewcmpgh');
 settings.clickableSelector = '[role="button"], [role="link"], [tabindex]:not([tabindex="-1"]), [class*="Card"], [class*="Item"], [class*="Button"]';
-api.mapkey(';f', 'Подсветить вообще все кликабельное (как в Vimium C)', function() {
+api.mapkey(';F', 'Подсветить вообще все кликабельное (как в Vimium C)', function() {
     const elements = Array.from(document.querySelectorAll('*')).filter(el => {
         const style = window.getComputedStyle(el);
         return style.cursor === 'pointer' && el.offsetWidth > 0 && el.offsetHeight > 0;
