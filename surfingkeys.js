@@ -1,6 +1,7 @@
 // 0 quality of life
 settings.scrollFallback = true;
 settings.richHintsForKeystroke = 0; // Отключает всплывающее меню в углу при вводе клавиш (убирает белый экран)
+api.Hints.setCharacters('sadjklewcmpgh');
 
 // --- 1. Копирование (как в Vimium C) ---
 api.mapkey('ym', '#8Pick and download video or gif/image', function() {
