@@ -1,7 +1,7 @@
 // 0 quality of life
 settings.scrollFallback = true;
 api.Hints.setCharacters('sadjklewcmpgh');
-settings.clickableSelector = '[role="button"], [role="link"], [tabindex]:not([tabindex="-1"]), [class*="Card"], [class*="Item"], [class*="Button"]';
+// settings.clickableSelector = '[role="button"], [role="link"], [tabindex]:not([tabindex="-1"]), [class*="Card"], [class*="Item"], [class*="Button"]';
 api.mapkey(';F', 'Подсветить вообще все кликабельное (как в Vimium C)', function() {
     const elements = Array.from(document.querySelectorAll('*')).filter(el => {
         const style = window.getComputedStyle(el);
@@ -9,6 +9,17 @@ api.mapkey(';F', 'Подсветить вообще все кликабельн�
     });
     api.Hints.create(elements, api.Hints.dispatchMouseClick);
 });
+api.mapkey('<Alt-F>', 'Подсветить всё кликабельное и открыть в новой вкладке', function() {
+    const elements = Array.from(document.querySelectorAll('*')).filter(el => {
+        const style = window.getComputedStyle(el);
+        return style.cursor === 'pointer' && el.offsetWidth > 0 && el.offsetHeight > 0;
+    });
+    api.Hints.create(elements, api.Hints.dispatchMouseClick, {
+        tabbed: true,
+        active: true // поставьте false, если нужно открывать в фоновой вкладке без перехода
+    });
+});
+
 
 
 // --- 1. Копирование (как в Vimium C) ---
