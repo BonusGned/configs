@@ -228,7 +228,9 @@ html, body {
 // Темный стиль для самих букв-подсказок (f / F)
 api.Hints.style(`
     font-family: monospace;
-    font-size: 11pt;
+    font-size: 10pt;
+    line-height: 1;
+    padding: 1px 3px;
     background: #1e2127;
     color: #e5c07b;
     border: 1px solid #5c6370;
