@@ -1,6 +1,7 @@
 // 0 quality of life
 settings.scrollFallback = true;
 settings.hintAlign = "left"; // options: "left", "center", "right"
+settings.repeatThreshold = 999; // или любое другое большое число
 api.Hints.setCharacters('sadjklewcmpgh');
 // settings.clickableSelector = '[role="button"], [role="link"], [tabindex]:not([tabindex="-1"]), [class*="Card"], [class*="Item"], [class*="Button"]';
 api.mapkey(';F', 'Подсветить вообще все кликабельное (как в Vimium C)', function() {
