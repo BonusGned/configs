@@ -3,23 +3,21 @@ settings.scrollFallback = true;
 settings.hintAlign = "left"; // options: "left", "center", "right"
 api.Hints.setCharacters('sadjklewcmpgh');
 // settings.clickableSelector = '[role="button"], [role="link"], [tabindex]:not([tabindex="-1"]), [class*="Card"], [class*="Item"], [class*="Button"]';
-function getUniqueClickableElements() {
-    const all = Array.from(document.querySelectorAll('*')).filter(el => {
+api.mapkey(';F', 'Подсветить вообще все кликабельное (как в Vimium C)', function() {
+    const elements = Array.from(document.querySelectorAll('*')).filter(el => {
         const style = window.getComputedStyle(el);
         return style.cursor === 'pointer' && el.offsetWidth > 0 && el.offsetHeight > 0;
     });
-    // Оставляем только самый верхний родительский кликабельный элемент, убирая вложенные дубли
-    return all.filter(el => !all.some(parent => parent !== el && parent.contains(el)));
-}
-
-api.mapkey(';F', 'Подсветить вообще все кликабельное', function() {
-    api.Hints.create(getUniqueClickableElements(), api.Hints.dispatchMouseClick);
+    api.Hints.create(elements, api.Hints.dispatchMouseClick);
 });
-
 api.mapkey('<Alt-F>', 'Подсветить всё кликабельное и открыть в новой вкладке', function() {
-    api.Hints.create(getUniqueClickableElements(), api.Hints.dispatchMouseClick, {
+    const elements = Array.from(document.querySelectorAll('*')).filter(el => {
+        const style = window.getComputedStyle(el);
+        return style.cursor === 'pointer' && el.offsetWidth > 0 && el.offsetHeight > 0;
+    });
+    api.Hints.create(elements, api.Hints.dispatchMouseClick, {
         tabbed: true,
-        active: true
+        active: true // поставьте false, если нужно открывать в фоновой вкладке без перехода
     });
 });
 
